@@ -14,8 +14,7 @@ aoc-macros.path = "crates/aoc-macros"
 aoc-utils.path = "crates/aoc-utils"
 
 # aoc-cache: fetching and caching puzzle data
-ratelimit = "0.10.0"
-rookie = "0.5.6"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
 thiserror = "2.0.18"
 ureq = "3.2.0"
 
