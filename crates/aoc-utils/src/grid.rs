@@ -219,14 +219,20 @@ impl<T> Grid<T> {
         self.contains(pos).then(|| &mut self.cells[index])
     }
 
+    /// The position moved by `dx` and `dy`, or `None` if it's outside the grid.
+    #[must_use]
+    pub fn offset(&self, pos: Pos, dx: isize, dy: isize) -> Option<Pos> {
+        // Wrapping turns negative coordinates into huge ones, which `contains` rejects.
+        // That's faster than `Pos::offset`, which checks both coordinates separately.
+        let next = Pos::new(pos.x.wrapping_add_signed(dx), pos.y.wrapping_add_signed(dy));
+        self.contains(next).then_some(next)
+    }
+
     /// The neighbouring position in `dir`, or `None` if it's outside the grid.
     #[must_use]
     pub fn step(&self, pos: Pos, dir: Direction) -> Option<Pos> {
-        // Wrapping turns negative coordinates into huge ones, which `contains` rejects.
-        // That's faster than `Pos::offset`, which checks both coordinates separately.
         let (dx, dy) = dir.offset();
-        let next = Pos::new(pos.x.wrapping_add_signed(dx), pos.y.wrapping_add_signed(dy));
-        self.contains(next).then_some(next)
+        self.offset(pos, dx, dy)
     }
 
     /// The orthogonal neighbours of `pos` that are inside the grid.
