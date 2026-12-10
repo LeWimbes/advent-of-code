@@ -2506,6 +2506,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "y2026-d10"
+version = "0.1.0"
+dependencies = [
+ "aoc-utils",
+ "rstest",
+]
+
+[[package]]
 name = "y4m"
 version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
